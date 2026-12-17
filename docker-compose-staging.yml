@@ -320,8 +320,8 @@ services:
     image: public.ecr.aws/aws-cli/aws-cli:latest
     container_name: aws-cli-backup
     entrypoint: bash -c 
-      "aws s3 cp /backups/moodle_backup.sql s3://$${AWS_S3_SQL_BUCKET_NAME} &&
-       aws s3 sync /moodledata s3://$${AWS_S3_MOODLEDATA_BUCKET_NAME} --delete"
+      "aws s3 cp /backups/forgejo_backup.sql s3://$${AWS_S3_SQL_BUCKET_NAME} &&
+       aws s3 sync /data s3://$${AWS_S3_FORGEJODATA_BUCKET_NAME} --delete"
     volumes:
       - backup-data:/backups
       - forgejo-data:/data
@@ -333,7 +333,7 @@ services:
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-your_secret_access_key}
       AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-ap-southeast-2}
       AWS_S3_SQL_BUCKET_NAME: ${AWS_S3_SQL_BUCKET_NAME:-staging-moodlesql}
-      AWS_S3_MOODLEDATA_BUCKET_NAME: ${AWS_S3_MOODLEDATA_BUCKET_NAME:-staging-moodledata}
+      AWS_S3_FORGEJODATA_BUCKET_NAME: ${AWS_S3_FORGEJODATA_BUCKET_NAME:-staging-forgejodata}
     working_dir: /backups
     profiles:
       - backup
