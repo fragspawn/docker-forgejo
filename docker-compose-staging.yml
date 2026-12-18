@@ -297,7 +297,7 @@ services:
       # [metrics] – Prometheus metrics endpoint
       # -----------------------------------------------------------------------
       # FORGEJO__metrics__ENABLED:  docker-in-docker:
-  db-dump:
+  forgejo-db-dump:
     image: mariadb:11
     container_name: db-backup
     restart: "no"
@@ -318,7 +318,7 @@ services:
     working_dir: /backups
     profiles:
       - backup
-  aws-cli-backup:
+  aws-cli-forgejo-backup:
     image: public.ecr.aws/aws-cli/aws-cli:latest
     container_name: aws-cli-backup
     entrypoint: bash -c 
