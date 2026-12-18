@@ -307,7 +307,7 @@ services:
         condition: service_healthy
     networks:
       - forgejo
-    command: /bin/sh -c "mariadb-dump -h $${MARIADB_HOST} --port=3306 --user=$${MARIADB_USER} --password=$${MARIADB_PASSWORD} --single-transaction --quick --lock-tables=false $${MARIADB_DATABASE} > /backups/moodle_backup.sql"
+    command: /bin/sh -c "mariadb-dump -h $${MARIADB_HOST} --port=3306 --user=$${MARIADB_USER} --password=$${MARIADB_PASSWORD} --single-transaction --quick --lock-tables=false $${MARIADB_DATABASE} > /backups/forgejo_backup.sql"
     environment:
       - MARIADB_DATABASE=${MARIADB_DATABASE:-forgejo}
       - MARIADB_USER=${MARIADB_USER:-forgejo}
