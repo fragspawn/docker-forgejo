@@ -299,7 +299,7 @@ services:
       # FORGEJO__metrics__ENABLED:  docker-in-docker:
   forgejo-db-dump:
     image: mariadb:11
-    container_name: db-backup
+    container_name: forgejo-db-dump
     restart: "no"
     user: "0:0"
     depends_on:
@@ -320,7 +320,7 @@ services:
       - backup
   aws-cli-forgejo-backup:
     image: public.ecr.aws/aws-cli/aws-cli:latest
-    container_name: aws-cli-backup
+    container_name: aws-cli-forgejo-backup
     entrypoint: bash -c 
       "aws s3 cp /backups/forgejo_backup.sql s3://$${AWS_S3_SQL_BUCKET_NAME} &&
        aws s3 sync /data s3://$${AWS_S3_FORGEJODATA_BUCKET_NAME} --delete"
@@ -328,7 +328,7 @@ services:
       - backup-data:/backups
       - forgejo-data:/data
     depends_on:
-      db-dump:
+      forgejo-db-dump:
         condition: service_completed_successfully
     environment:
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-your_access_key_id}
