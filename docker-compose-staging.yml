@@ -303,7 +303,7 @@ services:
     restart: "no"
     user: "0:0"
     depends_on:
-      mariadb:
+      db:
         condition: service_healthy
     command: /bin/sh -c "mariadb-dump -h $${MARIADB_HOST} --port=3306 --user=$${MARIADB_USER} --password=$${MARIADB_PASSWORD} --single-transaction --quick --lock-tables=false $${MARIADB_DATABASE} > /backups/moodle_backup.sql"
     environment:
